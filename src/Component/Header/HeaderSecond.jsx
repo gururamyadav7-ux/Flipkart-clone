@@ -22,14 +22,16 @@ const HeaderSecond = () => {
   const [FristRotet, setFristRotet] = useState("rotate-90")
   const [SecondRotet, setSecondtRotet] = useState("rotate-90")
 
+  const [MobileMenu, setMobileMenu] = useState(false)
+
   return (
     <div className=" container h-15 flex items-center border-b-2 border-gray-200">
       <div className="w-full sm:w-[70%] h-[70%] rounded-xl  flex gap-3 items-center relative">
         <i className=" absolute ">
-          <IoSearchOutline className="text-2xl text-gray-500 ml-7" />
+          <IoSearchOutline className="text-2xl text-gray-500 sm:ml-4 ml-2" />
         </i>
         <input
-          className="w-[95%] h-full pl-15 overflow-hidden outline-0 placeholder:text-[14px]  sm:placeholder:text-[16px]  border-2 border-blue-500 rounded-xl"
+          className="w-[95%] h-full sm:pl-12 pl-8  overflow-hidden outline-0 placeholder:text-[14px]  sm:placeholder:text-[16px]  border-2 border-blue-500 rounded-xl"
           type="text"
           placeholder="Search for Product , Brands and More"
         />
@@ -37,13 +39,13 @@ const HeaderSecond = () => {
       <div className=" block sm:hidden">
         <i>
           <CiMenuKebab
-            // onClick={handleMenuClick}
+            onClick={() => setMobileMenu(!MobileMenu)}
             className="text-2xl text-gray-700"
           />
         </i>
       </div>
       <div
-        className="sm:flex relative  sm:block items-center justify-start gap-4 pl-4 w-[30%]"
+        className={`flex fixed md:static ${MobileMenu ? "left-[0%] bg-white" : "-left-[100%]"} gap-5 w-1/2 md:w-auto h-screen md:h-full top-0  transition-all flex flex-col md:flex-row pt-10 md:pt-0 items-center justify-start lg:gap-4 pl-4 lg:w-[30%]`}
       >
         <div
           onMouseEnter={() => {
@@ -59,7 +61,7 @@ const HeaderSecond = () => {
           <i>
             <IoIosArrowBack className={` ${FristRotet} text-gray-700 hover:-rotate-90`} />
           </i>
-          {loginDrop ? <div className=" w-70 border-2 text-gray-600 border-gray-300 font-medium h-[70vh] flex flex-col justify-between px-4 py-5 bg-white top-[150%] absolute -left-40 rounded-[8px]">
+          {loginDrop ? <div className=" w-70 border-2 text-gray-600 border-gray-300 font-medium h-[70vh] flex flex-col justify-between px-4 py-5 bg-white top-[100%] absolute sm:-left-40 left-0 z-10 lg:z-0 rounded-[8px]">
             <div className=" flex items-center justify-between px-4 pt-4 ">
               <a href="" className="text-black">
                 New coustumer
@@ -128,7 +130,7 @@ const HeaderSecond = () => {
           <i>
             <IoIosArrowBack className={`${SecondRotet} text-gray-700`} />
           </i>
-          {moreDrop ? <div className=" w-70 border-2 text-gray-600 border-gray-300 font-medium h-[30vh] flex flex-col justify-between px-4 py-5 bg-white top-[90%] absolute left-0 rounded-[8px]">
+          {moreDrop ? <div className=" w-70 border-2 text-gray-600 border-gray-300 font-medium h-[30vh] flex flex-col justify-between px-4 py-5 bg-white top-[90%] absolute -left-10 rounded-[8px]">
 
             <p className=" p-1 rounded-[3px] text-black ">
               More

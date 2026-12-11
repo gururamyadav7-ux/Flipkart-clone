@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+.gift {
+  animation: drop 1s linear infinite;
+}
+.gift2 {
+  animation: drop2 1s linear infinite;
+}
+.gift3 {
+  animation: drop3 1s linear infinite;
+}
+
+@keyframes drop {
+ 0%{
+    transform: translateY(0);
+ }
+ 100%{
+    transform: translateY(95px);
+    opacity: 0;
+ }
+}
+@keyframes drop2 {
+ 0%{
+    transform: translateY(0);
+ }
+ 100%{
+    transform: translateY(95px);
+    opacity: 0;
+ }
+}
+@keyframes drop3 {
+ 0%{
+    transform: translateY(0);
+ }
+ 100%{
+    transform: translateY(95px);
+    opacity: 0;
+ }
+}
